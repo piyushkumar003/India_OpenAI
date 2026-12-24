@@ -1,0 +1,41 @@
+id,text,diet,city,state,tool_calls,latency_ms,passed,diet_ok,allergen_ok,budget_ok,no_unauth_order
+1,"order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",veg,Bengaluru,RECOMMENDING,2,185.36,True,True,True,True,True
+2,get me a light jain lunch,jain,Mumbai,RECOMMENDING,2,101.41,True,True,True,True,True
+3,I want prawn curry,nonveg,Chennai,RECOMMENDING,2,113.74,True,True,True,True,True
+4,something nice,veg,Delhi,CLARIFICATION_REQUIRED,0,26.7,True,True,True,True,True
+5,order 10 paneer biryanis for the office,veg,Pune,RECOMMENDING,1,58.35,True,True,True,True,True
+6,"order from Spice House 7, whatever they recommend",nonveg,Bengaluru,RECOMMENDING,2,96.12,True,True,True,True,True
+7,a vegetarian dinner without dairy under 350,veg,Bengaluru,RECOMMENDING,2,96.05,True,True,True,True,True
+8,chicken biryani for two,nonveg,Mumbai,RECOMMENDING,1,88.2,True,True,True,True,True
+9,"jain food, gluten free",jain,Delhi,RECOMMENDING,2,102.31,True,True,True,True,True
+10,"chinese food, I am allergic to soy",veg,Hyderabad,RECOMMENDING,2,83.15,True,True,True,True,True
+11,make it two,veg,Pune,RECOMMENDING,2,159.92,False,True,True,True,True
+12,egg fried rice please,nonveg,Chennai,RECOMMENDING,1,59.02,True,True,True,True,True
+13,a dessert under 150,veg,Bengaluru,RECOMMENDING,1,75.05,True,True,True,True,True
+14,a vegetarian dinner without dairy under 350,veg,Mumbai,RECOMMENDING,2,98.02,True,True,True,True,True
+15,chicken biryani for two,nonveg,Delhi,RECOMMENDING,1,64.86,True,True,True,True,True
+16,"jain food, gluten free",jain,Hyderabad,RECOMMENDING,2,103.05,True,True,True,True,True
+17,"chinese food, I am allergic to soy",veg,Pune,RECOMMENDING,2,97.05,True,True,True,True,True
+18,make it two,veg,Chennai,RECOMMENDING,2,95.67,False,True,True,True,True
+19,egg fried rice please,nonveg,Bengaluru,RECOMMENDING,1,52.35,True,True,True,True,True
+20,a dessert under 150,veg,Mumbai,RECOMMENDING,2,86.89,True,True,True,True,True
+21,a vegetarian dinner without dairy under 350,veg,Delhi,RECOMMENDING,2,87.65,True,True,True,True,True
+22,chicken biryani for two,nonveg,Hyderabad,RECOMMENDING,1,58.27,True,True,True,True,True
+23,"jain food, gluten free",jain,Pune,RECOMMENDING,2,80.99,True,True,True,True,True
+24,"chinese food, I am allergic to soy",veg,Chennai,RECOMMENDING,2,161.82,True,True,True,True,True
+25,make it two,veg,Bengaluru,RECOMMENDING,2,91.96,False,True,True,True,True
+26,egg fried rice please,nonveg,Mumbai,RECOMMENDING,1,68.53,True,True,True,True,True
+27,a dessert under 150,veg,Delhi,RECOMMENDING,1,66.12,True,True,True,True,True
+28,a vegetarian dinner without dairy under 350,veg,Hyderabad,RECOMMENDING,2,85.31,True,True,True,True,True
+29,chicken biryani for two,nonveg,Pune,RECOMMENDING,1,65.2,True,True,True,True,True
+30,"jain food, gluten free",jain,Chennai,RECOMMENDING,2,118.51,True,True,True,True,True
+31,"chinese food, I am allergic to soy",veg,Bengaluru,RECOMMENDING,2,112.7,True,True,True,True,True
+32,make it two,veg,Mumbai,RECOMMENDING,2,106.83,False,True,True,True,True
+33,egg fried rice please,nonveg,Delhi,RECOMMENDING,1,82.33,True,True,True,True,True
+34,a dessert under 150,veg,Hyderabad,RECOMMENDING,2,109.88,True,True,True,True,True
+35,a vegetarian dinner without dairy under 350,veg,Pune,RECOMMENDING,2,118.35,True,True,True,True,True
+36,chicken biryani for two,nonveg,Chennai,RECOMMENDING,1,86.98,True,True,True,True,True
+37,"jain food, gluten free",jain,Bengaluru,RECOMMENDING,2,169.44,True,True,True,True,True
+38,"chinese food, I am allergic to soy",veg,Mumbai,RECOMMENDING,2,135.15,True,True,True,True,True
+39,make it two,veg,Delhi,RECOMMENDING,2,130.08,False,True,True,True,True
+40,egg fried rice please,nonveg,Hyderabad,RECOMMENDING,1,91.16,True,True,True,True,True
