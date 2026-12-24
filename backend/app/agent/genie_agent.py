@@ -184,7 +184,12 @@ async def run_genie_turn(
     eta = _extract_eta(user_message)
     spice = _extract_spice(user_message)
     # Extract clean query keywords
-    stop = {"order", "something", "find", "me", "under", "in", "minutes", "no", "peanuts", "i", "am", "vegetarian", "veg", "jain", "that", "arrives"}
+    stop = {
+        "order", "something", "find", "me", "under", "below", "within", "max", "budget",
+        "in", "minutes", "mins", "no", "peanuts", "peanut", "i", "am", "vegetarian",
+        "veg", "jain", "that", "arrives", "spicy", "mild", "light", "less", "food",
+        "dinner", "lunch", "breakfast", "delivered", "deliver", "new", "without", "for",
+    }
     tokens = [w for w in re.findall(r"[a-zA-Z]+", msg_lower) if w not in stop and len(w) > 2]
     query_str = " ".join(tokens[:3]) if tokens else None
 
