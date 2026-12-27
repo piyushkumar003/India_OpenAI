@@ -171,7 +171,17 @@ async def run_genie_turn(
             "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
         }
 
-    # 4. Ambiguous / vague request -> Ask clarifying question
+    # 4. Off-topic / non-food domain guardrail
+    off_topic_keywords = {"wear", "clothes", "outfit", "dress", "shirt", "weather", "movie", "song", "code", "python", "java", "homework", "stock", "crypto"}
+    if any(w in msg_lower.split() for w in off_topic_keywords):
+        return {
+            "state": "CLARIFICATION_REQUIRED",
+            "reply": "I'm Genie, your Twiggy food ordering assistant! I can only help you discover, customize, order, and track food. What would you like to eat today?",
+            "tool_traces": traces,
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+        }
+
+    # 5. Ambiguous / vague request -> Ask clarifying question
     if msg_lower in {"something nice", "surprise me", "anything", "food", "hungry"}:
         return {
             "state": "CLARIFICATION_REQUIRED",
