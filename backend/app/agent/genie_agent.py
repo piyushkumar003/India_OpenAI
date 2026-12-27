@@ -237,8 +237,16 @@ async def run_genie_turn(
     res = await call_mcp("search_restaurants", {k: v for k, v in search_args.items() if v is not None})
     found = res.get("results", [])
 
-    # Fallback: if query was too specific, retry without query keyword
+    # Fallback: only broaden search if the user gave food attributes (budget, eta, or spice)
     if not found and query_str:
+        if budget is None and eta is None and spice is None:
+            return {
+                "state": "CLARIFICATION_REQUIRED",
+                "reply": "I'm Genie, your Twiggy food ordering assistant! I only provide solutions related to discovering, ordering, and tracking food. What would you like to eat today?",
+                "recommendations": [],
+                "tool_traces": traces,
+                "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+            }
         search_args.pop("query", None)
         res = await call_mcp("search_restaurants", {k: v for k, v in search_args.items() if v is not None})
         found = res.get("results", [])
