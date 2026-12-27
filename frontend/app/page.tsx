@@ -149,6 +149,10 @@ export default function HomePage() {
         body: JSON.stringify({ message: text, conversation_id: conversationId }),
       });
       const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.detail || "Genie could not process that request.");
+        return;
+      }
       if (data.conversation_id) setConversationId(data.conversation_id);
       setMessages((prev) => [
         ...prev,

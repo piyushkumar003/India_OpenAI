@@ -73,10 +73,12 @@ def search_restaurants_and_dishes(
             relevance = 0
             if query_lower:
                 tokens = query_lower.split()
-                if query_lower in dish.name.lower() or all(tok in dish.name.lower() for tok in tokens):
-                    relevance += 3
+                if query_lower in dish.name.lower():
+                    relevance += 5
+                elif all(tok in dish.name.lower() for tok in tokens):
+                    relevance += 4
                 elif any(tok in dish.name.lower() for tok in tokens):
-                    relevance += 1
+                    relevance += 2
                 elif query_lower in rest.cuisine.lower() or query_lower in rest.name.lower():
                     relevance += 1
                 else:
