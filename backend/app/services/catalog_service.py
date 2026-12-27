@@ -72,9 +72,10 @@ def search_restaurants_and_dishes(
             # Relevance score
             relevance = 0
             if query_lower:
-                if query_lower in dish.name.lower():
+                tokens = query_lower.split()
+                if query_lower in dish.name.lower() or all(tok in dish.name.lower() for tok in tokens):
                     relevance += 3
-                elif any(tok in dish.name.lower() for tok in query_lower.split()):
+                elif any(tok in dish.name.lower() for tok in tokens):
                     relevance += 1
                 elif query_lower in rest.cuisine.lower() or query_lower in rest.name.lower():
                     relevance += 1
