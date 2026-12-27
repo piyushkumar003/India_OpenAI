@@ -92,6 +92,7 @@ export default function HomePage() {
   const [authEmail, setAuthEmail] = useState<string>("");
   const [authPassword, setAuthPassword] = useState<string>("");
   const [loggedInUser, setLoggedInUser] = useState<string | null>(null);
+  const [groupLink, setGroupLink] = useState<string | null>(null);
 
   const initSession = async (c = city, d = diet, a = allergens, b = budget) => {
     try {
@@ -284,6 +285,30 @@ export default function HomePage() {
             </>
           )}
         </div>
+
+        <button
+          onClick={async () => {
+            if (!token) return;
+            const friend = window.prompt("Enter friend's username/email to invite (optional):") || "";
+            const res = await fetch(`${API_URL}/api/group-orders`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+              body: JSON.stringify({ title: "Group Order", invited_usernames: friend ? [friend] : [] }),
+            });
+            if (res.ok) {
+              const d = await res.json();
+              setGroupLink(`${window.location.origin}/?group=${d.invite_token}`);
+            }
+          }}
+          className="w-full py-2 px-3 rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 text-orange-800 font-medium text-xs transition"
+        >
+          + Start Group Order
+        </button>
+        {groupLink && (
+          <div className="text-[11px] bg-stone-50 border border-stone-200 rounded-lg p-2 break-all">
+            Share link: <span className="font-mono text-orange-700">{groupLink}</span>
+          </div>
+        )}
 
         <div className="space-y-3 text-sm">
           <div>

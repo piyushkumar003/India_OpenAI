@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from app.api import auth, chat, commerce, eval as eval_api
+from app.api import auth, chat, commerce, eval as eval_api, group_orders
 from app.mcp_server.server import get_mcp_asgi_app
 from app.core.config import get_settings
 from app.core.database import Base, SessionLocal, engine
@@ -62,4 +62,5 @@ app.include_router(auth.router)
 app.include_router(eval_api.router)
 app.include_router(commerce.router)
 app.include_router(chat.router)
+app.include_router(group_orders.router)
 app.mount("/mcp", get_mcp_asgi_app())
