@@ -64,8 +64,8 @@ async def run_genie_turn(
         traces.append({"tool": tool_name, "args": args, "result": res})
         return res
 
-    # 1. Explicit confirmation to place order
-    if pending_confirmation_id and msg_lower in {"yes", "confirm", "confirm order", "place order", "haan", "ok", "proceed"}:
+    # 1. Explicit confirmation to place order (English + Hinglish)
+    if pending_confirmation_id and msg_lower in {"yes", "confirm", "confirm order", "place order", "haan", "ha", "ok", "proceed", "karo"}:
         res = await call_mcp(
             "place_order",
             {"confirmation_id": pending_confirmation_id, "high_value_confirmed": pending_high_value},
@@ -115,8 +115,8 @@ async def run_genie_turn(
             "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
         }
 
-    # 2. Checkout / Order preview
-    if any(k in msg_lower for k in ["order it", "checkout", "place order", "preview order", "buy it"]):
+    # 2. Checkout / Order preview (English + Hinglish)
+    if any(k in msg_lower for k in ["order it", "checkout", "place order", "preview order", "buy it", "order karo", "order kar do"]):
         prev = await call_mcp("preview_order", {})
         if "error" in prev:
             return {
@@ -136,6 +136,29 @@ async def run_genie_turn(
             "tool_traces": traces,
             "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
         }
+
+    # 2b. Multi-turn quantity update ("make it two", "isko do kar do")
+    if any(k in msg_lower for k in ["make it two", "make it 2", "isko do kar do", "do kar do", "quantity 2"]):
+        cart = await call_mcp("view_cart", {})
+        items = cart.get("items", [])
+        if items:
+            target_dish_id = items[0]["dish_id"]
+            upd = await call_mcp("update_cart_item", {"dish_id": target_dish_id, "quantity": 2})
+            if "error" in upd:
+                return {
+                    "state": "ERROR",
+                    "reply": f"Could not update quantity: {upd['error'].get('message')}",
+                    "tool_traces": traces,
+                    "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+                }
+            return {
+                "state": "CART_EDITING",
+                "reply": f"Updated {items[0]['dish_name']} quantity to 2. New total: ₹{upd['total_rupees']}.",
+                "cart": upd,
+                "recommendations": recs,
+                "tool_traces": traces,
+                "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+            }
 
     # 3. View cart
     if "view cart" in msg_lower or "show cart" in msg_lower or msg_lower == "cart":
@@ -189,6 +212,7 @@ async def run_genie_turn(
         "in", "minutes", "mins", "no", "peanuts", "peanut", "i", "am", "vegetarian",
         "veg", "jain", "that", "arrives", "spicy", "mild", "light", "less", "food",
         "dinner", "lunch", "breakfast", "delivered", "deliver", "new", "without", "for",
+        "ke", "andar", "kuch", "suggest", "karo", "nahi", "hone", "chahiye", "kam",
     }
     tokens = [w for w in re.findall(r"[a-zA-Z]+", msg_lower) if w not in stop and len(w) > 2]
     query_str = " ".join(tokens[:3]) if tokens else None

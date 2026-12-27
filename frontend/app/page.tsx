@@ -14,6 +14,7 @@ import {
   Trash2,
   CheckCircle2,
   AlertTriangle,
+  Mic,
 } from "lucide-react";
 
 const API_URL =
@@ -67,8 +68,9 @@ interface ChatMsg {
 
 const SUGGESTIONS = [
   "Something spicy under ₹300",
+  "300 ke andar kuch spicy veg suggest karo",
   "Jain dinner delivered in 25 minutes",
-  "Find something new without peanuts",
+  "Make it two",
   "Order it",
 ];
 
@@ -384,9 +386,32 @@ export default function HomePage() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask Genie to find food, edit cart, or order..."
+              placeholder="Ask Genie in English or Hinglish..."
               className="flex-1 rounded-xl border border-stone-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
             />
+            <button
+              type="button"
+              onClick={() => {
+                const w = window as unknown as { SpeechRecognition?: new () => { lang: string; onresult: (e: { results: { [k: number]: { [k: number]: { transcript: string } } } }) => void; start: () => void }; webkitSpeechRecognition?: new () => { lang: string; onresult: (e: { results: { [k: number]: { [k: number]: { transcript: string } } } }) => void; start: () => void } };
+                const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
+                if (!SR) {
+                  setErrorMsg("Voice ordering is not supported in this browser.");
+                  return;
+                }
+                const rec = new SR();
+                rec.lang = "en-IN";
+                rec.onresult = (ev) => {
+                  const transcript = ev.results[0][0].transcript;
+                  setInput(transcript);
+                  sendMessage(transcript);
+                };
+                rec.start();
+              }}
+              title="Voice ordering"
+              className="px-3 py-2.5 rounded-xl border border-stone-200 hover:bg-orange-50 text-stone-700 flex items-center"
+            >
+              <Mic className="w-4 h-4 text-orange-500" />
+            </button>
             <button
               type="submit"
               disabled={loading}
