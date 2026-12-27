@@ -87,6 +87,11 @@ export default function HomePage() {
   const [loading, setLoading] = useState<boolean>(false);
   const [cart, setCart] = useState<CartState | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [authModal, setAuthModal] = useState<"login" | "signup" | null>(null);
+  const [authName, setAuthName] = useState<string>("");
+  const [authEmail, setAuthEmail] = useState<string>("");
+  const [authPassword, setAuthPassword] = useState<string>("");
+  const [loggedInUser, setLoggedInUser] = useState<string | null>(null);
 
   const initSession = async (c = city, d = diet, a = allergens, b = budget) => {
     try {
@@ -247,6 +252,38 @@ export default function HomePage() {
         >
           + New Chat Session
         </button>
+
+        <div className="flex gap-2 text-xs">
+          {loggedInUser ? (
+            <div className="w-full flex items-center justify-between bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
+              <span className="font-medium text-orange-900 truncate">{loggedInUser}</span>
+              <button
+                onClick={() => {
+                  setLoggedInUser(null);
+                  initSession(city, diet, allergens, budget);
+                }}
+                className="text-orange-700 hover:underline ml-2"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <>
+              <button
+                onClick={() => setAuthModal("login")}
+                className="flex-1 py-2 rounded-lg border border-stone-200 hover:bg-stone-50 font-medium"
+              >
+                Log In
+              </button>
+              <button
+                onClick={() => setAuthModal("signup")}
+                className="flex-1 py-2 rounded-lg bg-stone-900 text-white hover:bg-stone-800 font-medium"
+              >
+                Sign Up
+              </button>
+            </>
+          )}
+        </div>
 
         <div className="space-y-3 text-sm">
           <div>
@@ -508,6 +545,93 @@ export default function HomePage() {
           </div>
         )}
       </aside>
+
+      {authModal && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-sm space-y-4 shadow-xl">
+            <h3 className="font-bold text-lg">
+              {authModal === "login" ? "Log in to Twiggy" : "Create Twiggy Account"}
+            </h3>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setErrorMsg(null);
+                const endpoint = authModal === "login" ? "/api/auth/login" : "/api/auth/signup";
+                const payload =
+                  authModal === "login"
+                    ? { email: authEmail, password: authPassword }
+                    : {
+                        name: authName,
+                        email: authEmail,
+                        password: authPassword,
+                        city,
+                        diet,
+                        allergens,
+                        default_budget: budget,
+                      };
+                const res = await fetch(`${API_URL}${endpoint}`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(payload),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                  setErrorMsg(data.detail || "Authentication failed");
+                  return;
+                }
+                setToken(data.access_token);
+                setLoggedInUser(authEmail);
+                setAuthModal(null);
+                setConversationId(null);
+                await refreshCart(data.access_token);
+              }}
+              className="space-y-3 text-sm"
+            >
+              {authModal === "signup" && (
+                <input
+                  required
+                  value={authName}
+                  onChange={(e) => setAuthName(e.target.value)}
+                  placeholder="Full Name"
+                  className="w-full rounded-lg border border-stone-200 px-3 py-2"
+                />
+              )}
+              <input
+                required
+                type="email"
+                value={authEmail}
+                onChange={(e) => setAuthEmail(e.target.value)}
+                placeholder="Email"
+                className="w-full rounded-lg border border-stone-200 px-3 py-2"
+              />
+              <input
+                required
+                type="password"
+                minLength={6}
+                value={authPassword}
+                onChange={(e) => setAuthPassword(e.target.value)}
+                placeholder="Password (min 6 chars)"
+                className="w-full rounded-lg border border-stone-200 px-3 py-2"
+              />
+              <div className="flex gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setAuthModal(null)}
+                  className="flex-1 py-2 rounded-lg border border-stone-200"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 py-2 rounded-lg bg-orange-500 text-white font-medium"
+                >
+                  {authModal === "login" ? "Log In" : "Sign Up"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
