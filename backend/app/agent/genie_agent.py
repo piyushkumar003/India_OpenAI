@@ -243,6 +243,7 @@ async def run_genie_turn(
         "veg", "jain", "that", "arrives", "spicy", "mild", "light", "less", "food",
         "dinner", "lunch", "breakfast", "delivered", "deliver", "new", "without", "for",
         "ke", "andar", "kuch", "suggest", "karo", "nahi", "hone", "chahiye", "kam",
+        "top", "rated", "best", "popular", "famous", "good", "tasty", "delicious", "yummy",
     }
     tokens = [w for w in re.findall(r"[a-zA-Z]+", msg_lower) if w not in stop and len(w) > 2]
     query_str = " ".join(tokens[:3]) if tokens else None
