@@ -171,6 +171,26 @@ async def run_genie_turn(
             "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
         }
 
+    # 3b. Preference memory ("order my usual", "my usual")
+    if "usual" in msg_lower or "favorite" in msg_lower:
+        hist = await call_mcp("get_order_history", {})
+        orders = hist.get("orders", [])
+        if orders:
+            last = orders[0]
+            items_str = ", ".join(f"{i['quantity']}x {i['dish_name']}" for i in last.get("items", []))
+            return {
+                "state": "RECOMMENDING",
+                "reply": f"Your usual from {last.get('restaurant_name', 'last order')}: {items_str} (₹{last.get('total_rupees')}). Would you like to order it again?",
+                "tool_traces": traces,
+                "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+            }
+        return {
+            "state": "RECOMMENDING",
+            "reply": "You don't have any past orders yet! Tell me what you're craving and I'll find safe options.",
+            "tool_traces": traces,
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+        }
+
     # 4. Off-topic / non-food domain guardrail
     off_topic_keywords = {"wear", "clothes", "outfit", "dress", "shirt", "weather", "movie", "song", "code", "python", "java", "homework", "stock", "crypto"}
     if any(w in msg_lower.split() for w in off_topic_keywords):

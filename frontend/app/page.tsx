@@ -155,6 +155,26 @@ export default function HomePage() {
           order: data.order,
         },
       ]);
+      // G3: Live SSE order tracking when an order is placed
+      if (data.order?.order_id) {
+        const es = new EventSource(`${API_URL}/api/orders/${data.order.order_id}/events`);
+        es.addEventListener("status", (ev) => {
+          const updated = JSON.parse((ev as MessageEvent).data);
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.order?.order_id === updated.order_id ? { ...m, order: updated } : m
+            )
+          );
+          if (updated.status === "DELIVERED" || updated.status === "CANCELLED") {
+            es.close();
+          }
+        });
+      }
+      // Voice speech-out if supported
+      if (typeof window !== "undefined" && "speechSynthesis" in window && data.reply) {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(data.reply.slice(0, 180)));
+      }
       await refreshCart();
     } catch {
       setErrorMsg("Failed to reach Genie.");
